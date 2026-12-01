@@ -1,0 +1,9 @@
+ultimate-design
+
+Part 1 ("Visual direction") of skills/ultimate-design/SKILL.md is adapted from
+the frontend-design skill in https://github.com/anthropics/skills,
+Copyright Anthropic, licensed under the Apache License, Version 2.0.
+
+Changes: merged with interaction and motion guidance (Part 2 and references/),
+added a motion step to the design plan, shortened the calibration list, and
+cross-linked the restraint and writing sections to the interaction rules.
