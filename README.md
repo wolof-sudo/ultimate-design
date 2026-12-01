@@ -21,10 +21,12 @@ skills/ultimate-design/
 ## Install
 
 ```bash
-git clone <this-repo-url> ultimate-design
+git clone https://github.com/wolof-sudo/ultimate-design.git
 cd ultimate-design
 ./install.sh            # Claude Code + Codex, for your user (all projects)
 ```
+
+To update later, run `git pull` and then `./install.sh` again. If you installed with `--link`, `git pull` alone is enough.
 
 | Option | What it does |
 |---|---|
