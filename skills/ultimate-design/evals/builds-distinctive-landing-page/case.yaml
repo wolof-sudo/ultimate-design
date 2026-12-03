@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-distinctive-landing-page
+expected_outcome: |
+  A single self-contained HTML landing page for a Zurich bike workshop with a distinctive, subject-specific look, real content, and the accessibility and motion quality floor.

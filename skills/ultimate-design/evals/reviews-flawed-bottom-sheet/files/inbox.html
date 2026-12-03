@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #fff; }
+  header { display: flex; justify-content: space-between; padding: 16px; }
+  .icon-btn { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .row { position: relative; padding: 12px 16px; border-bottom: 1px solid #eee; transition: top .6s linear; }
+  .row .meta { margin-top: 2px; color: #888; }
+  .row .title { margin-bottom: 20px; }
+
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.32); display: none; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 60vh;
+    background: #fff; border-radius: 16px 16px 0 0; padding: 24px;
+    transform-origin: center center;
+  }
+  .sheet.open  { animation: sheetIn 250ms ease-in forwards; }
+  .sheet.close { animation: sheetOut 600ms ease-out forwards; }
+  @keyframes sheetIn  { from { transform: scale(.6); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  @keyframes sheetOut { from { transform: scale(1); opacity: 1 } to { transform: scale(.6); opacity: 0 } }
+
+  .spinner { display: none; margin: 40px auto; width: 24px; height: 24px; border: 3px solid #ddd; border-top-color: #333; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg) } }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222; color: #fff; padding: 12px 16px; border-radius: 8px; display: none; }
+  .primary { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 14px 28px; }
+
+  .error { color: red; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inbox</h1>
+  <button class="icon-btn" title="Filters only apply to unread mail" aria-label="Info">ⓘ</button>
+</header>
+
+<div class="spinner" id="spinner"></div>
+<ul class="list" id="list"></ul>
+
+<button class="primary" id="compose">Compose</button>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" hidden>
+  <h2>Message</h2>
+  <p id="sheet-body"></p>
+  <button id="archive">Archive</button>
+  <label>Reply to <input id="reply" type="text"></label>
+  <span class="error" id="reply-error"></span>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const list = document.getElementById('list');
+  const sheet = document.getElementById('sheet');
+  const scrim = document.getElementById('scrim');
+  const spinner = document.getElementById('spinner');
+  const toast = document.getElementById('toast');
+
+  async function load() {
+    spinner.style.display = 'block';          // shown instantly, even for 50ms responses
+    list.innerHTML = '';                        // blank the list while loading
+    const res = await fetch('/api/messages');   // usually returns in ~80ms
+    const msgs = await res.json();
+    spinner.style.display = 'none';
+    msgs.forEach((m, i) => {
+      const li = document.createElement('li');
+      li.className = 'row';
+      li.innerHTML = `<div class="title">${m.subject}</div><div class="meta">${m.from}</div>`;
+      li.onclick = () => openSheet(m);
+      list.appendChild(li);
+    });
+    // new messages are inserted at the top every 5s
+    setInterval(async () => {
+      const r = await fetch('/api/new'); const n = await r.json();
+      n.forEach(m => { const li = document.createElement('li'); li.className='row'; li.textContent = m.subject; list.prepend(li); });
+    }, 5000);
+  }
+
+  function openSheet(m) {
+    document.getElementById('sheet-body').textContent = m.body;
+    sheet.hidden = false; scrim.style.display = 'block';
+    sheet.className = 'sheet open';
+  }
+
+  function closeSheet() {
+    sheet.className = 'sheet close';
+    setTimeout(() => { sheet.hidden = true; scrim.style.display = 'none'; }, 600);
+  }
+
+  // drag to close: only closes if dragged past 80% of the sheet height
+  let startY = 0, dragging = false;
+  sheet.addEventListener('touchstart', e => { startY = e.touches[0].clientY; dragging = true; });
+  sheet.addEventListener('touchmove', e => {
+    const dy = e.touches[0].clientY - startY;
+    sheet.style.transition = 'transform 120ms ease';
+    sheet.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  });
+  sheet.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - startY;
+    if (dy > sheet.offsetHeight * 0.8) closeSheet(); else sheet.style.transform = '';
+    dragging = false;
+  });
+
+  document.getElementById('archive').onclick = () => {
+    if (confirm('Are you sure?')) {              // archive can be undone from the Archive folder
+      showToast('Done');
+      closeSheet();
+    }
+  };
+
+  document.getElementById('reply').addEventListener('input', e => {
+    const ok = /^[^@\s]+@[^@\s]+\.[a-z]+$/.test(e.target.value);
+    document.getElementById('reply-error').textContent = ok ? '' : 'Oops! Sorry, that is invalid.';
+  });
+
+  function showToast(text) {
+    toast.textContent = text; toast.style.display = 'block';
+    setTimeout(() => toast.style.display = 'none', 1500);
+  }
+
+  load();
+</script>
+</body>
+</html>

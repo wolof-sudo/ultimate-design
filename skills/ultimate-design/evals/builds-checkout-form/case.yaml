@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: builds-checkout-form
+expected_outcome: |
+  A single React component with forgiving input handling, blur-then-live validation, accessible errors and correct input attributes.

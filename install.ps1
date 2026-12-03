@@ -59,6 +59,8 @@ foreach ($t in $targets) {
 
   New-Item -ItemType Directory -Force -Path $t.Base | Out-Null
   Copy-Item $Src $dest -Recurse
+  $evals = Join-Path $dest 'evals'
+  if (Test-Path $evals) { Remove-Item $evals -Recurse -Force }  # test cases aren't part of the installed skill
   New-Item -ItemType File -Path (Join-Path $dest $Marker) | Out-Null
   Write-Host "  $($t.Label): installed -> $dest"
 

@@ -3,7 +3,7 @@
 One agent skill for frontend work that covers both how an interface **looks** and how it **behaves**. It works with Claude Code and with OpenAI Codex.
 
 - **Part 1: Visual direction.** Use a distinct palette, type and layout instead of template defaults. Plan before building, review the plan against the brief, and write plain, specific UI copy.
-- **Part 2: Interaction and motion.** About 58 principles with concrete numbers: durations, easings, sizes, thresholds and library defaults (Radix, Vaul, Sonner, Primer, Material, Apple). They cover motion, gestures and scrolling, loading and overlays, forms and errors, and layout and choices.
+- **Part 2: Interaction and motion.** About 58 principles with concrete numbers: durations, easings, sizes, thresholds and library defaults (Radix, Vaul, Sonner, Primer, Material, Apple). They cover motion, gestures and scrolling, loading and overlays, forms and errors, layout and choices, and platform notes for Android, iOS, desktop and dashboards.
 
 The agent loads `SKILL.md` first and opens a reference file only when the task needs it, so the skill stays light in context.
 
@@ -15,8 +15,11 @@ skills/ultimate-design/
     ├── gestures-and-scrolling.md    # drag, elevation, fling, inertia, rubber band, snap, Fitts, menu aim
     ├── feedback-and-overlays.md     # Doherty, spinners vs skeletons, labor illusion, scrim, tooltips, toasts
     ├── forms-and-errors.md          # Postel, Tesler, chunking, inline validation, undo vs confirm
-    └── layout-and-choices.md        # Jakob, proximity, common region, Hick, progressive disclosure, Von Restorff
+    ├── layout-and-choices.md        # Jakob, proximity, common region, Hick, progressive disclosure, Von Restorff
+    └── platforms.md                 # Android (Material 3, predictive back), iOS, desktop, dashboards and tables
 ```
+
+`skills/ultimate-design/evals/` holds test cases (a landing page, a UI review, a checkout form) in the format `claude plugin eval` reads. The installer leaves them out.
 
 ## Install
 

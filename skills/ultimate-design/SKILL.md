@@ -91,6 +91,9 @@ Every rule in the reference files has a number or a test you can apply directly.
 | Loading, waiting, progress, spinners, skeletons, layout shift, tooltips, toasts, modals, success moments | `references/feedback-and-overlays.md` |
 | Forms, inputs, validation, phone/card/address fields, delete flows, undo, confirmation dialogs | `references/forms-and-errors.md` |
 | Navigation, settings, pricing, onboarding, grouping and spacing, menus with many options | `references/layout-and-choices.md` |
+| Android or iOS native, desktop apps, keyboard-heavy tools, dashboards, tables, charts | `references/platforms.md` |
+
+**How firm the numbers are.** A number with a named source (Radix, Vaul, Sonner, Primer, Apple, Material, WCAG, Nielsen Norman, a cited study) is a documented default or finding. The others are well-tested rules of thumb: good starting points, not laws. When the product has a reason to differ, differ, and say why in one line.
 
 The five rules that apply almost everywhere, so you don't need a file for them:
 

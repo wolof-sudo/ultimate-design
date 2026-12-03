@@ -84,6 +84,7 @@ install_one() {
     ln -s "$SRC" "$dest"
   else
     cp -R "$SRC" "$dest"
+    rm -rf "$dest/evals"   # test cases are for development, not for the installed skill
     : > "$dest/.ultimate-design"
   fi
   echo "  $(label_for "$tool"): installed ($mode) -> $dest"
